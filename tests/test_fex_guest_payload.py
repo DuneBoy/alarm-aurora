@@ -78,6 +78,36 @@ class FinishedPayloadTests(unittest.TestCase):
             self.assertIn('FEX guest payload: OK', out)
         self.assertEqual(self.errors(), '')
 
+    def test_guest_ldconfig_is_checked_separately_from_the_mesa_layer(self):
+        guest = self.package / 'guest'
+        tool = guest / 'usr/bin/ldconfig'
+        tool.parent.mkdir(parents=True)
+        self.assertIn('usr/bin/ldconfig: missing', self.cli('--guest-root', guest)[2])
+        tool.symlink_to('/usr/sbin/ldconfig')
+        self.assertIn('missing packaged path usr/sbin', self.cli('--guest-root', guest)[2])
+        tool.unlink()
+        for kind in (2, 3):
+            header = elf(2, 62)
+            struct.pack_into('<H', header, 16, kind)
+            struct.pack_into('<Q', header, 24, 0x1000)
+            tool.write_bytes(header)
+            tool.chmod(0o644)
+            self.assertIn('not executable', self.cli('--guest-root', guest)[2])
+            tool.chmod(0o755)
+            result, out, err = self.cli('--guest-root', guest)
+            self.assertEqual((result, err), (0, ''))
+            self.assertIn('FEX guest ldconfig: OK', out)
+
+    def test_guest_ldconfig_rejects_foreign_architectures_and_libraries(self):
+        name = 'usr/bin/ldconfig'
+        for header, entry in ((elf(2, 183), 0x1000), (elf(1, 3), 0x1000), (elf(2, 62), 0)):
+            struct.pack_into('<I', header, 24, entry)
+            self.write(name, header)
+            (self.layer / name).chmod(0o755)
+            result, out, err = self.cli('--guest-root', self.layer)
+            self.assertEqual((result, out), (1, ''))
+            self.assertIn('usr/bin/ldconfig: expected little-endian ELF64 executable', err)
+
     def test_i686_locale_archive_is_required(self):
         (self.layer / 'usr/lib32/locale/locale-archive').unlink()
         self.assertIn('usr/lib32/locale/locale-archive: missing packaged path', self.errors())
