@@ -455,11 +455,12 @@ class ProtonSources(unittest.TestCase):
                          'wine-arm64-fast-emulation-return.patch')
         self.assertIn('wine-win32u-message-poll-yield.patch', patches)
         self.assertIn('wine-share-unaligned-image-sections.patch', patches)
-        self.assertEqual(patches[-4:], [
+        self.assertEqual(patches[-5:], [
             'wine-arm64-yield-spin-backoff.patch',
             'ge-proton11-9/wine-ntdll-srwlock-shared-waiters.patch',
             'ge-proton11-9/wine-ntdll-futex-queue-ttas-hash.patch',
             'ge-proton11-9/wine-ntdll-sync-cache-contention.patch',
+            'wine-ntdll-vkd3d-sibling-affinity.patch',
         ])
 
     def test_dxvk_recipe_verifies_the_exact_set_it_installs(self):

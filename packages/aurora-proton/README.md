@@ -88,7 +88,7 @@ the private per-user client prefix and need no launcher migration.
 
 ## DXVK for Direct3D 8 through 11
 
-Aurora builds DXVK from `aurora-silicon/dxvk` (`33b1a491`) with the same
+Aurora builds DXVK from `aurora-silicon/dxvk` (`530c4915`) with the same
 llvm-mingw toolchain as vkd3d-proton. That fork includes Aurora's Borealis
 optimizations (direct swapchain present, D3D11 event-query routing and
 `GetData` flush, explicit WAR barriers and TBDR render-pass load/store
@@ -152,18 +152,18 @@ dxil-spirv and dxbc-spirv (MIT). It also ships modified DXVK (Zlib) with
 libdisplay-info and dxbc-spirv (MIT).
 Its complete corresponding source is published next to the package as the
 release asset
-[`aurora-proton-11.9-26-source.tar`](https://github.com/aurora-silicon/alarm-aurora/releases/download/source-cache/aurora-proton-11.9-26-source.tar):
+[`aurora-proton-11.9-27-source.tar`](https://github.com/aurora-silicon/alarm-aurora/releases/download/source-cache/aurora-proton-11.9-27-source.tar):
 this recipe with every file it uses (`build-ntdll.sh`, `build-fex-wine.sh`,
 `verify-proton.py`, `arm64x.py`, `prepare-proton.py`, `wine-sve-guard.patch`,
 `wine-pulse-cap-8ch.patch`, the vendored `e813ca57` reversal) and the exact upstream inputs (Valve Wine 981e2f0b,
 GE-Proton11-9's source tree, Wine-Staging 6cc805ea, Vulkan-Docs v1.4.357
-`vk.xml`/`video.xml`, Aurora FEX c6ff9e89 plus its ten pinned submodules,
+`vk.xml`/`video.xml`, Aurora FEX 5e6559c6 plus its ten pinned submodules,
 Aurora vkd3d-proton 603cf870 with its pinned SPIRV-Headers, Vulkan-Headers,
 dxil-spirv and dxbc-spirv, Aurora DXVK 530c4915 with its own header,
-libdisplay-info and dxbc-spirv pins, and the aurora-steam-native 4cdbcf76 tree
+libdisplay-info and dxbc-spirv pins, and the aurora-steam-native 4d4e948f tree
 with the GE-Proton11-9 Wine and graphics patches (including fast emulation
 return, yield backoff, win32u message-poll yield, unaligned image section
-sharing, SRWLock shared-waiter wake, futex TTAS hash, and sync cache-line contention), verifier, tests and ARM64X cross file (GE's patches are in GE's
+sharing, SRWLock shared-waiter wake, futex TTAS hash, sync cache-line contention, and vkd3d/DXVK GPU queue sibling affinity), verifier, tests and ARM64X cross file (GE's patches are in GE's
 source tree),
 with a `SHA256SUMS` list. `makepkg` in the extracted directory rebuilds the
 package; it fetches only GE's binary release archive (used for ABI and thunk checks and

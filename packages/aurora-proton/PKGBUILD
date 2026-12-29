@@ -2,7 +2,7 @@
 # DXVK and vkd3d-proton built with Aurora's patches.
 pkgname=aurora-proton
 pkgver=11.9
-pkgrel=26
+pkgrel=27
 pkgdesc='Native ARM64 Proton SVE, audio, win32u Vulkan VR, FEX Wine, Borealis DXVK and vkd3d-proton fixes with verified first-launch GE preparation'
 arch=('aarch64')
 url='https://github.com/GloriousEggroll/proton-ge-custom'
@@ -22,8 +22,8 @@ _commit=01bfbf67b35418fdd705f2be09e0bfb43eece24b
 _geversion=11-9
 _wine_commit=981e2f0b9007fd70a6e0ed6119cb18f4164e26f9
 _staging_commit=6cc805ea57132eeaf44764e9213823c9b8d0d300
-_fex_commit=c6ff9e8937eafe761f1866d4b26589f617b58fff
-_fex_sha256=0f10c777d3e77d2a63e8e607c6a6a56b5d9e4f96b67dfc93102b33b2d194314d
+_fex_commit=5e6559c6aaba71e11df2e2c3761b1c4adea4eb09
+_fex_sha256=cdc4134591744cbda973701e5ef610bf717e333ddfdd32a7b523119791c084e5
 _llvm_mingw_ver=20261117
 _llvm_mingw_archive="llvm-mingw-${_llvm_mingw_ver}-ucrt-ubuntu-22.04-aarch64.tar.xz"
 _revision=Aurora-Proton${_geversion}-${pkgrel}.alarm
@@ -45,8 +45,8 @@ _fex_bundled=(
 # archive above) go on top, as GE applies them. Built ARM64X with the llvm-mingw
 # above; its d3d12.dll and d3d12core.dll replace GE's at first-launch preparation.
 _vkd3d_commit=603cf8703d694acced2e42b1b9c9ef204af1eabe
-_steam_native_commit=4cdbcf763c35cee6248c98270c0b9cda4ab04f3e
-_steam_native_sha256=f0c6768660f276ac25898c86b0f8d4d52951cdac0deffa6eab9e8a597d5816b9
+_steam_native_commit=4d4e948f9119ecaa68b72e6b72b6597bbda318fb
+_steam_native_sha256=a2b59db050779e1dad063f5099fd5f96bac4e26ee027442cb00bcde852b4dd29
 # Apply to the same GE tree for ntdll, win32u, and wineserver. Adaptive spin needs alert-futex.
 _ntdll_patches=(
   wine-arm64-alert-futex.patch
@@ -64,6 +64,7 @@ _ntdll_patches=(
   ge-proton11-9/wine-ntdll-srwlock-shared-waiters.patch
   ge-proton11-9/wine-ntdll-futex-queue-ttas-hash.patch
   ge-proton11-9/wine-ntdll-sync-cache-contention.patch
+  wine-ntdll-vkd3d-sibling-affinity.patch
 )
 _vkd3d_bundled=(
   'SPIRV-Headers KhronosGroup/SPIRV-Headers f88a2d766840fc825af1fc065977953ba1fa4a91 khronos/SPIRV-Headers'
@@ -170,7 +171,7 @@ sha256sums=(
   '056083dfaab71503ec084654f3f2d2ece9925976517542874e1784215926d9b1'
   '618d130c651d2c556c52e2ac8ef2f7215a50c3203f72cff17764553413ccd797'
   '3427e2a3e073f2ad811a22c44875a33cc73345e7d1cbd63bc1d83b0ea56ba0fb'
-  '4c5c80588fd886de9eb16800a586cef6b5e47fc221728b3e8b04271bc9ea8ed4'
+  'eb981a9bf85b041805357cbde916dc76834b16430039523f7b311a09e4497cfc'
   'bf17023a1d537ba43f001db3bea578ea6c2912df85050055e2b04411b0520989'
   'aaf3f1026eba09ea96cb951c56d559b4a096745fae8f4e6fd847e4e1c38cccd9'
   '0ed94235bab347952e31665923915f75fa084968705620a072c2330a0f3a03ca'
@@ -323,6 +324,7 @@ check() {
   _verify_dxvk
   grep -aFq 'Failed to allocate buffer storage' "$srcdir/dxvk-out/d3d11.dll"
   _verify_ntdll
+  grep -aFq 'AURORA_VKD3D_SIBLING_AFFINITY' "$srcdir/ntdll-build/ge/wine/build/dlls/ntdll/ntdll.so"
   python "$srcdir/verify-proton.py" "$srcdir/bundle/files/lib/wine/aarch64-unix/winepulse.so" \
     "$srcdir/ntdll-build/ge/wine/build/dlls/winepulse.drv/winepulse.so"
   python "$srcdir/verify-proton.py" "$srcdir/bundle/files/lib/wine/aarch64-unix/win32u.so" \

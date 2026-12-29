@@ -4,14 +4,14 @@
 pkgbase=aurora-steam-native
 pkgname=(aurora-steam-native steam)
 epoch=1
-pkgver=0.r202612281621.4cdbcf763c3
+pkgver=0.r202612290830.4d4e948f911
 pkgrel=1
 pkgdesc="Valve's native ARM64 Steam client in a 4 KiB page process tree"
 arch=('aarch64')
 url='https://github.com/aurora-silicon/aurora-steam-native'
 license=('MIT')
-_commit=4cdbcf763c35cee6248c98270c0b9cda4ab04f3e
-_sha256=f0c6768660f276ac25898c86b0f8d4d52951cdac0deffa6eab9e8a597d5816b9
+_commit=4d4e948f9119ecaa68b72e6b72b6597bbda318fb
+_sha256=a2b59db050779e1dad063f5099fd5f96bac4e26ee027442cb00bcde852b4dd29
 _lib=/usr/lib/aurora-steam-native
 _proton=/usr/share/aurora-proton/current
 makedepends=('ffmpeg' 'libva' 'pkgconf')
