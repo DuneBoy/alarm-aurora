@@ -163,7 +163,7 @@ dxil-spirv and dxbc-spirv, Aurora DXVK 530c4915 with its own header,
 libdisplay-info and dxbc-spirv pins, and the aurora-steam-native 4d4e948f tree
 with the GE-Proton11-9 Wine and graphics patches (including fast emulation
 return, yield backoff, win32u message-poll yield, unaligned image section
-sharing, SRWLock shared-waiter wake, futex TTAS hash, sync cache-line contention, and vkd3d/DXVK GPU queue sibling affinity), verifier, tests and ARM64X cross file (GE's patches are in GE's
+sharing, SRWLock shared-waiter wake, futex TTAS hash, and sync cache-line contention), verifier, tests and ARM64X cross file (GE's patches are in GE's
 source tree),
 with a `SHA256SUMS` list. `makepkg` in the extracted directory rebuilds the
 package; it fetches only GE's binary release archive (used for ABI and thunk checks and

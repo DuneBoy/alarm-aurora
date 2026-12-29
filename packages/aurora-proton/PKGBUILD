@@ -64,7 +64,6 @@ _ntdll_patches=(
   ge-proton11-9/wine-ntdll-srwlock-shared-waiters.patch
   ge-proton11-9/wine-ntdll-futex-queue-ttas-hash.patch
   ge-proton11-9/wine-ntdll-sync-cache-contention.patch
-  wine-ntdll-vkd3d-sibling-affinity.patch
 )
 _vkd3d_bundled=(
   'SPIRV-Headers KhronosGroup/SPIRV-Headers f88a2d766840fc825af1fc065977953ba1fa4a91 khronos/SPIRV-Headers'
@@ -171,7 +170,7 @@ sha256sums=(
   '056083dfaab71503ec084654f3f2d2ece9925976517542874e1784215926d9b1'
   '618d130c651d2c556c52e2ac8ef2f7215a50c3203f72cff17764553413ccd797'
   '3427e2a3e073f2ad811a22c44875a33cc73345e7d1cbd63bc1d83b0ea56ba0fb'
-  'eb981a9bf85b041805357cbde916dc76834b16430039523f7b311a09e4497cfc'
+  '5981842e51e5d54a5bfb9a41ad9090a3f520157fcdd01d4b29f706ad98dd263d'
   'bf17023a1d537ba43f001db3bea578ea6c2912df85050055e2b04411b0520989'
   'aaf3f1026eba09ea96cb951c56d559b4a096745fae8f4e6fd847e4e1c38cccd9'
   '0ed94235bab347952e31665923915f75fa084968705620a072c2330a0f3a03ca'
@@ -324,7 +323,6 @@ check() {
   _verify_dxvk
   grep -aFq 'Failed to allocate buffer storage' "$srcdir/dxvk-out/d3d11.dll"
   _verify_ntdll
-  grep -aFq 'AURORA_VKD3D_SIBLING_AFFINITY' "$srcdir/ntdll-build/ge/wine/build/dlls/ntdll/ntdll.so"
   python "$srcdir/verify-proton.py" "$srcdir/bundle/files/lib/wine/aarch64-unix/winepulse.so" \
     "$srcdir/ntdll-build/ge/wine/build/dlls/winepulse.drv/winepulse.so"
   python "$srcdir/verify-proton.py" "$srcdir/bundle/files/lib/wine/aarch64-unix/win32u.so" \

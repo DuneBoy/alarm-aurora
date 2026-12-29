@@ -547,7 +547,7 @@
     "corresponding_source": {
       "archive_file": "aurora-proton-11.9-27-source.tar",
       "source_url": "https://github.com/aurora-silicon/alarm-aurora/releases/download/source-cache/aurora-proton-11.9-27-source.tar",
-      "sha256": "386214815db45159a56311f25447cfc52d416aa0a9085bee36b399e388d4db37"
+      "sha256": "616046146157be6b727813b57b7545c22bd80965fc58be601f46c498b4994c0f"
     },
     "vkd3d_commit": "603cf8703d694acced2e42b1b9c9ef204af1eabe",
     "steam_native_commit": "4d4e948f9119ecaa68b72e6b72b6597bbda318fb"
