@@ -233,6 +233,7 @@ def validate_payload(root):
     check(check_lib64)
     check(check_provider)
     check(check_locale)
+    check(lambda layer: layer.elf('usr/bin/ldconfig', 2, 62, executable=True))
     for _, arch, libdir, elf_class, machine in ARCHITECTURES:
         check(check_icd, arch, libdir, elf_class, machine)
         for library in ('libdisplay-info.so.4', 'libEGL_mesa.so.0', 'libGLX_mesa.so.0',

@@ -39,6 +39,10 @@ class FinishedPayloadTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.package = Path(self.tmp.name) / 'package'
         self.layer = self.package / validator.LAYER
+        tool = elf(2, 62)
+        struct.pack_into('<Q', tool, 24, 0x1000)
+        self.write('usr/bin/ldconfig', tool)
+        (self.layer / 'usr/bin/ldconfig').chmod(0o755)
         architectures = {}
         for arch, icd_arch, libdir, elf_class, machine in validator.ARCHITECTURES:
             architectures[arch] = {
@@ -77,6 +81,10 @@ class FinishedPayloadTests(unittest.TestCase):
             self.assertEqual((result, err), (0, ''))
             self.assertIn('FEX guest payload: OK', out)
         self.assertEqual(self.errors(), '')
+
+    def test_layer_must_include_executable_ldconfig(self):
+        (self.layer / 'usr/bin/ldconfig').unlink()
+        self.assertIn('usr/bin/ldconfig: missing', self.errors())
 
     def test_guest_ldconfig_is_checked_separately_from_the_mesa_layer(self):
         guest = self.package / 'guest'
