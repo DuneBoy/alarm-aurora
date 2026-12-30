@@ -139,6 +139,7 @@ class FexSteamTests(unittest.TestCase):
         # The Asahi ALARM `steam` is 20241231-4; the epoch keeps ours newer.
         self.assertEqual(field('aurora-steam-native', None, 'epoch'), ['1'])
         depends = field('aurora-steam-native', 'package_aurora-steam-native', 'depends')
+        self.assertIn('mesa-aurora-fex-guest', depends)
         for name in ('aurora-userpages', 'fex-emu', 'gtk2', 'python'):
             self.assertIn(name, depends)
         self.assertIn("'s,@USERPAGES@,/usr/bin/userpages,'", text)
