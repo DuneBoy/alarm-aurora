@@ -419,6 +419,8 @@ class FinishedPayloadTests(unittest.TestCase):
         self.assertEqual(self.errors(), '')
         self.assertEqual(snapshot(), before)
 
+
+class BuildImageVersionLockTests(unittest.TestCase):
     def test_build_image_allows_fractional_guest_pkgrel_only(self):
         script = (ROOT / 'scripts/build-image').read_text()
         start = script.index('mesa_version=$(chroot "$mountroot" pacman -Q mesa-aurora')
