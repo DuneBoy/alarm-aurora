@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -417,6 +418,40 @@ class FinishedPayloadTests(unittest.TestCase):
         before = snapshot()
         self.assertEqual(self.errors(), '')
         self.assertEqual(snapshot(), before)
+
+    def test_build_image_allows_fractional_guest_pkgrel_only(self):
+        script = (ROOT / 'scripts/build-image').read_text()
+        start = script.index('mesa_version=$(chroot "$mountroot" pacman -Q mesa-aurora')
+        end = script.index('\nfor branch in ', start)
+        snippet = script[start:end]
+        cases = [
+            ({'mesa-aurora': '1:27.0-1', 'vulkan-aurora': '1:27.0-1',
+              'mesa-aurora-fex-guest': '1:27.0-1', 'aurora-flatpak-gl': '1:27.0-1'}, 0),
+            ({'mesa-aurora': '1:27.0-1', 'vulkan-aurora': '1:27.0-1',
+              'mesa-aurora-fex-guest': '1:27.0-1.1', 'aurora-flatpak-gl': '1:27.0-1'}, 0),
+            ({'mesa-aurora': '1:27.0-1', 'vulkan-aurora': '1:27.0-1',
+              'mesa-aurora-fex-guest': '1:27.0-2.1', 'aurora-flatpak-gl': '1:27.0-1'}, 1),
+            ({'mesa-aurora': '1:27.0-1', 'vulkan-aurora': '1:27.0-1.1',
+              'mesa-aurora-fex-guest': '1:27.0-1.1', 'aurora-flatpak-gl': '1:27.0-1'}, 1),
+            ({'mesa-aurora': '1:27.0-1', 'vulkan-aurora': '1:27.0-1',
+              'mesa-aurora-fex-guest': '1:27.0-1.1', 'aurora-flatpak-gl': '1:27.0-1.1'}, 1),
+        ]
+        for versions, expected_rc in cases:
+            with self.subTest(versions=versions):
+                case_lines = '\n'.join(f'    {k}) printf "%s %s\\n" "$4" "{v}" ;;' for k, v in versions.items())
+                harness = (
+                    'set -euo pipefail\n'
+                    'mountroot=/dummy\n'
+                    'chroot() {\n'
+                    '  case "$4" in\n'
+                    f'{case_lines}\n'
+                    '    *) exit 2 ;;\n'
+                    '  esac\n'
+                    '}\n'
+                    f'{snippet}\n'
+                )
+                proc = subprocess.run(['bash', '-c', harness], capture_output=True, text=True)
+                self.assertEqual(proc.returncode, expected_rc, proc.stderr)
 
 
 if __name__ == '__main__':
