@@ -256,7 +256,7 @@
     "source_url": "https://codeload.github.com/aurora-silicon/fex/tar.gz/5e6559c6aaba71e11df2e2c3761b1c4adea4eb09",
     "archive_root": "fex-5e6559c6aaba71e11df2e2c3761b1c4adea4eb09",
     "sha256": "cdc4134591744cbda973701e5ef610bf717e333ddfdd32a7b523119791c084e5",
-    "version": "2610",
+    "version": "2611.1",
     "extra_sources": {
       "cpp-optparse": {
         "repository": "https://github.com/Sonicadvance1/cpp-optparse",
